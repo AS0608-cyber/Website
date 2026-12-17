@@ -1,0 +1,250 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{quiver}
+\usepackage{circuitikz}% Required for inserting images
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+\usepackage{caption}
+\usepackage{mathtools}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{amsthm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{definition}
+\newtheorem{example}{Example}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\usepackage{csquotes}
+\usepackage{epigraph, varwidth}
+\setlength{\epigraphwidth}{0.8\textwidth}
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=1.5cm,bottom=2cm,left=2cm,right=2cm,marginparwidth=0.6cm]{geometry}
+\usepackage{epigraph}
+\usepackage{array}
+% Useful packages
+\usepackage{amsmath, amsfonts}
+\usepackage{graphicx, wrapfig}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+
+\title{An Introduction to Electromagnetism for Geometers %\\ 
+%\Large \textit{Fulfilling a Promise of Grassmann}
+}
+\author{Andrea}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+
+\section*{Biographical Preamble and Disclaimer}
+This project snowballed\footnote{In the end, the snowball became magically substantially bigger than the mountain it originated from.} from another side-project. The project in question was a basic energy-monitor at home in order to play with a cheap Raspberry Pi and put to the test my secondary school electromagnetism. An essential piece of hardware was hard to get my hands on (an analog-digital converter) and thus I simulated some data based on (numerical) Kirchhoff's and Maxwell's laws in Python in order to test the software. Given my background in mathematics\footnote{The fact that Maxwell's laws are 2-forms is a basic fun fact often told in differential topology/geometry classes.}, I asked myself why are they like that and ended up searching for literature going more deeply. I fortunately came across the beautiful book \cite{bamberg1988course} and thought to myself I could rewrite some of the contents I find the most interesting from my favorite perspective, i.e. a bit more abstract than the book but close to its spirit. 
+
+It is thus principally a logbook of my progress in the fascinating world of electromagnetism\footnote{Following \cite{bamberg1988course}, we might also extend to thermodynamics from the statistical mechanics (in particular Born-Caratheodory) point of view, in some unspecified future.}, catered to the most optimal way of presenting and explaining things for me. I do not claim any originality, I used free versions of LLMs to look for references, explain of physical phenomena, explore connections between geometry and physics\footnote{Notably, I started only knowing about Kirchhoff's and cellular co/homology, and Maxwell's equations as differential forms. I wanted initially to include a mini-proof of Sullivan's PL de Rham theorem for finite CW-complexes by inducing on the skeletal structure, but realized it was useless, and not really illuminating for physics. Thanks to LLMs search I found the connection to numerical computational electromagnetism and Whitney forms. I also did not know about the discrete Hodge star and circuit theory.}, and sanity checks for proofs, but all writing is by produced me. It does not have a reasonable pedagogic aim for anyone but people with a similar background interested in learning about electromagnetism. 
+
+The most interesting perspective is that it happens\footnote{It was not an objective at the start, but it was realized while reading Grassmann \cite{GrasmmannELEKTRO}.} to try to alternatively\footnote{To the already existing awesome books on the topic, such as \cite{bamberg1988course}.} fulfill a promise made by Grassmann in a work on electrodynamics in the 1840s, \textit{nemo iudex in causa sua}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=17.2cm]{Downes__Robinson_Generating_Station.jpeg}
+\caption*{\small Rackstraw Downes: P.H. Robinson Generating Station, Dickinson, Texas; Oil on canvas, 1991}
+\end{figure}
+
+\tableofcontents
+\section*{Introduction: Fulfilling a Promise of Grassmann}\label{Grassmann}
+\epigraph{Allein ich kann diesen Nachweis hier nicht führen, ohne die Gesetze einer Analyse
+zu entwickeln, welche zwar fur die Physik von großer
+Bedeutung ist, und oft die scheinbar verwickeltsten Verhältnisse in den einfachsten Formeln darstellt, welche
+aber doch sich nicht so in der Kurze darlegen lässt}{Hermann Grassmann, 1845, \cite[p. 13]{GrasmmannELEKTRO}}
+Grassmann was developing the theory of differential forms in the middle of the 19th century. In a paper in 1845, he promised that his work would be of great significance for physics and that it could capture complicated relations with simple formulas. Although it needed several decades of development of differential geometry and topology\footnote{Probably also because Grassmann's work was massively underappreciated for many years, especially considering how deep and revolutionary it was \cite[p. XVI]{bamberg1988course}}, and physics, his vision was correct and it is now broadly recognized that exterior calculus is the natural language for field theory \cite[p. XV-XVI]{bamberg1988course}, \cite[p. 84]{DiffFormEMFT}. This work can then be understood as an amateur attempt to fulfill this ambitious dream in another language.
+\section{Discrete and 1-Dimensional: Electrical Circuits}
+The math behind electrical circuits seems elementary at first hand, with just 3 algebraic equations one can predict, simulate and explain a lot of what is going on in the wires and other machinery such as resistances. For this reason, they are a great pedagogical instrument for school students learning about electricity. Surprisingly, they offer a rich garden of physical phenomena explained by the mathematical interplay between topology and geometry. Kirchhoff's two laws express qualitative algebro-topological relations of the circuits, whereas Ohm's law is more quantitative, thereby demanding a metric. We will first cover the homological and coholomological nature of Kirchhoff's circuit and voltage laws, and then move to the geometric side. These two faces are not autonomous but interrelated but a discrete analogue of the Hodge operator, connecting the topological current and voltage, to the geometric resistance.
+This is fascinating and revealing in itself, but also useful for understanding some of the mathematical structure underlying more expansive laws: Maxwell's equations. It is a discrete miniature for the world of smooth manifolds, which we will encounter later, where the mathematical principles we uncovered in this first 1-dimensional part will be our guiding lighthouse.
+\begin{center}
+    \begin{tikzpicture}[transform shape]
+	% Paths, nodes and wires:
+	\draw (6, 4.75) to[battery1] (6, 5);
+	\draw (8, 4) to[american resistor] (8, 5.75);
+	\draw (10, 4) to[american resistor] (10, 5.75);
+	\draw (6, 5) -- (6, 7) -- (8, 7) -- (8, 5.75) -- (8, 7) -- (10, 7) -- (10, 5.75);
+	\draw[-latex] (6, 4.75) -- (6, 3.75);
+	\draw[-latex] (8, 4) -- (8, 3.5);
+	\draw[-latex] (10, 4) -- (10, 3.5);
+	\draw (6, 4.75) -- (6, 3) -- (8, 3) -- (8, 4);
+	\draw (8, 3) -- (10, 3) -- (10, 4);
+	\node[circ] at (8, 7){};
+	\node[circ] at (8, 3){};
+	\draw[-latex, thick, blue!50!red, rounded corners=6pt] (6.75, 4.5) -- (6.75, 6) -- (7.5, 6) -- (7.5, 4.5) -- (7, 4.5);
+	\draw[-latex, thick, blue!50!red, rounded corners=6pt] (8.75, 4.5) -- (8.75, 6) -- (9.5, 6) -- (9.5, 4.5) -- (9, 4.5);
+\end{tikzpicture}
+
+
+\end{center}
+
+\subsection{Historical Introduction}
+%The first diagrams many high school students encounter are circuit diagrams. In school, they are rightly just taken for granted as a very useful and intuitive representations of electrical circuits. 
+The interesting phenomena in electrical circuits can often be aptly described with Kirchhoff's two laws and Ohm's law.
+Although the former two laws carry Kirchhoff name, all three principles were already formulated by Ohm in his book \cite{ohm1827galvanische}. The current law and voltage law carry Kirchhoff's name because it was him who formulated them algebraically, in the appendix of his first paper, still as a student \cite{Kirchhoff}. 
+Ohm's work was based on experimental observations, but faced rejection because \href{https://spark.iop.org/ohm-overlooked#1}{it used confusing terms}, being inspired from Fourier's theory of heat.
+Kirchhoff then fortunately managed to present the theory more clearly mathematically and include it in the then present theory of electromagnetism.
+What both ignored from the mathematical point of view is that some aspects of circuits are describable by graphs, a topological object in essence\footnote{And historically, the first purely topological object to be considered in the history of mathematics, by Euler in 1735.}, i.e. that is characterized by qualitative properties such as connectivity or cycles. Also geometric aspects were ignored about the constitutive Ohm's law.
+The rich mathematical content can be uncovered with techniques that were coincidentally to Kirchhoff's being developed by another German scientist, Hermann Günther Grassmann, who was starting to develop the theory of differential forms in 1844 with the first edition of the \textit{Ausdehnungslehre} \cite{Grassmann_2013}. He also clearly envisaged the relevance of his new theory for electromagnetism in a work of the year after \cite[p. 13]{GrasmmannELEKTRO}, \hyperref[Grassmann]{see the epigraph at the introduction}. However, the development of exterior algebras, both the homological algebraic side and the differential geometric side, needed some development before they were be effectively applied to the study of circuits.
+It was Hermann Weyl that recognized this and formulated voltage as a 1-coboundary and current as a 1-cycle. \href{https://en.wikipedia.org/wiki/Hodge_theory#History}{The great Weyl also was a protagonist of the proof of the Hodge theorem}, which will also play a role in the considerations on Ohm's law.
+
+\subsection{Kirchhoff's Laws as Co/Homological Statements}
+
+
+\begin{figure}[ht]\label{GrassmannCYCLE}
+\centering
+\includegraphics[width=3.2cm]{Bildschirmfoto 2026-12-14 um 13.04.29.png}
+\caption*{\small Fig. 1 Taf. I Grassmann, 1845 \cite{GrasmmannELEKTRO}}
+\end{figure}
+I think that \hyperref[GrassmannCYCLE]{this graphical representation} is a simple instance of KCL as current as a 1-cycle. Not sure though and not a historian, I will have to inquire more, hard to decipher Grassmann at times.
+\subsubsection{Cellular Co/Homology of a Graph}
+\subsubsection{Circuits as Graphs}
+\paragraph{Poincaré Duality in Electrical Circuits}
+The duality between voltage and current, is usually taken as given in high school physics. This underlying relation is captured by Poincaré duality between cohomology and homology.
+\paragraph{Betti Numbers and Independent Circuit Loops}
+\subsection{Tellegen's Theorem}
+\subsection{Ohm's Law and Metric}
+\subsubsection{Hodge Star and Electrical Duality}
+\subsection{Hodge Decomposition on Graphs}
+\subsection{Variational Principles for Electrical Circuits}
+\subsubsection{Thomson's Principle}
+\subsubsection{Dirichlet's Principle}
+\subsection{A Cohomological Proof of Kirchhoff's Matrix-Tree Theorem}
+
+\section{Smooth and 4-Dimensional: Maxwell's Equations}
+The main reason of this geometric treatment of the mathematics behind electromagnetism is the mathematical background of the author. However, there are also other ways to motivate this extravagant script. 
+One is the simplicity of the formulation of Maxwell's equations as differential forms. 
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{3.2}
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+         \textbf{Mathematical tools} & \textbf{Notation for physical fields} & \textbf{Homogeneous equations} & \textbf{Inhomogeneous equations} \\ \hline
+         \shortstack[l]{Linear algebra, \\ calculus in $\mathbb{R}^3$ \\ and PDEs}
+         & Components $E_i$ and $B_i$ & 
+         $\begin{aligned}
+            &\frac{\partial B_x}{\partial x}+\frac{\partial B_y}{\partial y}
+              +\frac{\partial B_z}{\partial z}=0\\[2pt]
+            &\frac{\partial E_z}{\partial y}-\frac{\partial E_y}{\partial z}
+              =-\dot{B}_x\\[2pt]
+            &\frac{\partial E_x}{\partial z}-\frac{\partial E_z}{\partial x}
+              =-\dot{B}_y\\[2pt]
+            &\frac{\partial E_y}{\partial x}-\frac{\partial E_x}{\partial y}
+              =-\dot{B}_z
+        \end{aligned}$ & 
+           $\begin{aligned}
+            &\frac{\partial E_x}{\partial x}+\frac{\partial E_y}{\partial y}
+              +\frac{\partial E_z}{\partial z}=\rho\\[2pt]
+            &\frac{\partial B_z}{\partial y}-\frac{\partial B_y}{\partial z}
+              =j_x+\dot{E}_x\\[2pt]
+            &\frac{\partial B_x}{\partial z}-\frac{\partial B_z}{\partial x}
+              =j_y+\dot{E}_y\\[2pt]
+            &\frac{\partial B_y}{\partial x}-\frac{\partial B_x}{\partial y}
+              =j_z+\dot{E}_z
+        \end{aligned}$ \\
+        \hline
+        Vector calculus on $\mathbb{R}^3$ & Vector fields $\mathbf{E}$ and $\mathbf{B}$ & $\begin{aligned}
+            &\nabla \cdot \mathbf{B} = 0\\
+            &\nabla \times \mathbf{E} = -\dot{\mathbf{B}}
+        \end{aligned}$ & 
+        $\begin{aligned}
+            &\nabla \cdot \mathbf{E} = \rho\\
+            &\nabla \times \mathbf{B} = \mathbf{j}+\dot{\mathbf{E}}
+        \end{aligned}$ \\
+        \hline
+        \shortstack[l]{Differential forms \\
+        on a 4-manifold} & $F$ a 2-form, $J$ a 1-form & $dF=0$ & $d\star F = \star J$ \\
+        \hline
+    \end{tabular}
+    \caption{Different formulations of Maxwell's equations with constants set to 1, inspired from \cite[p. XV]{bamberg1988course}}
+    \label{tab:placeholder}
+\end{table}
+\subsection{From Kirchhoff's Voltage Law to Faraday's Law}
+\subsection{From Kirchhoff's Current Law to Ampère-Maxwell}
+\subsection{Deriving Circuit Laws from Maxwell}
+\subsection{Whitney and Finite Element Exterior Calculus}
+\subsubsection{Numerical Stability: Approximating the Smooth with the Discrete}
+\paragraph{Warmup: Telegraph Equations}
+\paragraph{Numerical Stability Results for Variations of Maxwel's Equations}
+\subsubsection{Back to Python}
+Some easy implementations of Finite Element Exterior Calculus.
+\appendix
+\section{Mathematical Appendix}
+\subsection{Algebraic Topology}
+\subsubsection{CW-complexes and Chain Complexes}
+CW-complexes are important spaces in algebraic topology that can be patched up together by attaching $n$-disks along $n-1$-spheres. 
+\begin{definition}
+    An $n$-disk, henceforth $D^n$, is all the points in $\mathbb{R}^n$ that are not further away than 1 from the origin:
+    $$\{x\in\mathbb{R}^n:d(x,0)\leq 1\}$$
+    An $n-1$-sphere, henceforth $S^{n-1}$ instead is the points of $\mathbb{R}^n$ that are distant exactly 1 from the origin:
+    $$\{x\in\mathbb{R}^n:d(x,0)= 1\}$$
+\end{definition}
+\begin{remark}
+    Note that by definition $\partial D^n=S^{n-1}$
+\end{remark}
+
+\begin{definition}
+    A CW-complex is a topological space $X$ such that it has a skeletal filtration. This means that there is an increasing sequence of subspaces $\text{sk}_0(X)\subseteq \text{sk}_1(X)\subseteq ... \subseteq \text{sk}_n(X)$ such that:
+    \begin{enumerate}
+        \item If one takes the colimit over the diagram of all the inclusions $\text{sk}_m\hookrightarrow \text{sk}_{m+1}$, i.e. $\text{colim}_n\text{sk}_n(X)$, then the canonical map $\text{colim}_n\text{sk}_n(X)\to X$ is actually a homeomorphism
+        \item For each $0\leq n$ there is an indexing set $I_n$, such that for each $i\in I_n$ there are maps $\alpha_i:S^n\to \text{sk}_n(X)$ such that there is the following pushout diagram, through which we attach cells
+        % https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXGNvcHJvZF97aVxcaW4gSV9ufSBTXm4iXSxbMCwyLCJcXGNvcHJvZF97aVxcaW4gSV9ufSBEXntuKzF9Il0sWzIsMiwiXFx0ZXh0e3NrfV97bisxfShYKSJdLFsyLDAsIlxcdGV4dHtza31fbihYKSJdLFswLDFdLFsxLDJdLFswLDMsIlxcY29wcm9kX2lcXGFscGhhX2kiXSxbMywyXV0=
+\[\begin{tikzcd}
+	{\coprod_{i\in I_n} S^n} && {\text{sk}_n(X)} \\
+	\\
+	{\coprod_{i\in I_n} D^{n+1}} && {\text{sk}_{n+1}(X)}
+	\arrow["{\coprod_i\alpha_i}", from=1-1, to=1-3]
+	\arrow[from=1-1, to=3-1]
+	\arrow[from=1-3, to=3-3]
+	\arrow[from=3-1, to=3-3]
+\end{tikzcd}\]
+    \end{enumerate}
+\end{definition}
+\begin{example}
+    
+\end{example}
+\begin{example}
+    
+\end{example}
+
+
+
+\subsubsection{Homology and Cohomology, Universal Coefficient Theorem}
+\subsubsection{Poincaré Duality}
+\subsection{Differential Geometry}
+\subsubsection{Smooth and Riemannian Manifolds and their Differential Forms}
+\subsubsection{Exterior Derivative, Pullbacks and Integration}
+\subsubsection{Generalized Stokes}
+\subsubsection{Gauss-Bonnet}
+\subsection{De Rham Theory}
+\subsubsection{De Rham Complex and Cohomology}
+\subsubsection{Finite Cellular de Rham Theorem}
+\subsection{Hodge Theory}
+\subsubsection{Hodge Star Operator and Laplace-de Rham Operator}
+\subsubsection{Harmonic Forms and Hodge Decomposition}
+\subsubsection{Hodge Theorem}
+\subsection{Geometric Integration Theory}
+\subsubsection{Another Proof of de Rham}
+\subsection{Combinatorics}
+\subsubsection{Cauchy-Binet Formula}
+\subsubsection{Moore-Penrose Pseudoinverse}
+\subsubsection{Graph Laplacian}
+\subsubsection{Planar Duality}
+
+
+\bibliographystyle{alpha}
+\bibliography{EM}
+\end{document}
