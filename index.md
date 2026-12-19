@@ -1,5 +1,5 @@
 ---
-layout: splash
+layout: minimal
 title: "Home"
 permalink: /
 ---
