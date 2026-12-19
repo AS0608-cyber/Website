@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: single
 title: "AC circuit simulation"
 permalink: /ac_circuit/
 author_profile: false
@@ -20,4 +20,4 @@ resistances. *Bottom:* cumulative energy; the slope changes at each
 switching event. Total consumption over the simulated 30 s is
 approximately 4.67 Wh.
 
-[View the simulation code](/Website/scripts_folder/ac_circuit_simulation.py)
+[View the simulation code](/Website/scripts_folder/simple_energy_monitor.py)
