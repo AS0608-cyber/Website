@@ -3,8 +3,6 @@ layout: splash
 title: "Home"
 permalink: /
 ---
-<!DOCTYPE html>
-<html lang="en">
 
     # A geometer's journey into engineering
    
