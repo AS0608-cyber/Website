@@ -22,7 +22,7 @@ By Ohm's law, the Δ in current and the line resistance produce an extra voltage
 needs to come from the outlet, thus the drop.
 
 
-*Bottom:* cumulative energy, power integrated over time: E=∫Pdt. Because of the fundamental theorem of calculus, 
+*Bottom:* cumulative energy, power integrated over time: E=∫Pdt. Thanks to the fundamental theorem of calculus, 
 the slope corresponds to the instantaneous power at each moment. So it is flat when everything is switched off, steepest when 
 both heater and motor are on, and positive but less steep when only the motor is on. changes at each
 switching. The cumulative energy over the simulated 30 s is
