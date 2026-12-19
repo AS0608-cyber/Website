@@ -1,5 +1,5 @@
 ---
-layout: minimal
+layout: single
 title: "A geometer's journey into engineering"
 permalink: /
 ---
