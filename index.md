@@ -1,5 +1,5 @@
 ---
-layout: splash
+layout: single
 title: "A geometer's journey into engineering"
 permalink: /
 author_profile: false
