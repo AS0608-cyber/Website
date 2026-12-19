@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: single
 title: "Applied Projects"
 permalink: /applied-projects/
 author_profile: false
