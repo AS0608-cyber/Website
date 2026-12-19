@@ -14,9 +14,11 @@ is self-consistent.
 
 ![Outlet voltage and cumulative energy for the AC circuit simulation](/Website/scripts_folder/simple_energy_monitor.png)
 
-*Top:* outlet RMS voltage, zoomed vertically — the drop when the motor
+*Top:* outlet RMS voltage, zoomed vertically: the drop when the motor
 switches on reflects the extra current through the grid and line
-resistances. *Bottom:* cumulative energy; the slope changes at each
+resistances. 
+
+*Bottom:* cumulative energy; the slope changes at each
 switching event. Total consumption over the simulated 30 s is
 approximately 4.67 Wh.
 
