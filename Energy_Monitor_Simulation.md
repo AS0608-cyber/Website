@@ -1,5 +1,5 @@
 ---
-layout: single
+layout: default
 title: "AC circuit simulation"
 permalink: /ac_circuit/
 author_profile: false
