@@ -1,10 +1,8 @@
 ---
 layout: minimal
-title: "Home"
+title: "A geometer's journey into engineering"
 permalink: /
 ---
-
-    # A geometer's journey into engineering
    
     Hi! I am a student of mathematics, the classes I enjoyed the most were on algebraic and differential topology, and their application to mathematical physics.
         I am aiming to get into electrical engineering. 
