@@ -14,12 +14,19 @@ is self-consistent.
 
 ![Outlet voltage and cumulative energy for the AC circuit simulation](/Website/scripts_folder/simple_energy_monitor.png)
 
-*Top:* outlet RMS voltage, zoomed vertically: the drop when the motor
-switches on reflects the extra current through the grid and line
-resistances. 
+*Top:* 
+Effective voltage. Small (hence the plot is zoomed in vertically)
+drops in voltage are cause by the switching on of the motor because of the following: 
+By Kirchhoff's current law, the total current increases with a switching on of the motor, adding to the current of the heater and the total impedance rises. 
+By Ohm's law, the Δ in current and the line resistance produce an extra voltage drop. By Kirchhoff's voltage law the extra voltage
+needs to come from the outlet, thus the drop.
 
-*Bottom:* cumulative energy; the slope changes at each
-switching event. Total consumption over the simulated 30 s is
+
+*Bottom:* cumulative energy, power integrated over time: E=∫Pdt. Because of the fundamental theorem of calculus, 
+the slope corresponds to the instantaneous power at each moment. So it is flat when everything is switched off, steepest when 
+both heater and motor are on, and positive but less steep when only the motor is on. changes at each
+switching. The cumulative energy over the simulated 30 s is
 approximately 4.67 Wh.
 
-[View the simulation code](/Website/scripts_folder/simple_energy_monitor.py)
+- [View the code on GitHub](https://github.com/AS0608-cyber/Energy-Monitor/blob/main/code_simulation.py)
+- [Download the script](/Website/scripts_folder/simple_energy_monitor.py)
