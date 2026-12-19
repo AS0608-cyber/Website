@@ -29,4 +29,4 @@ switching. The cumulative energy over the simulated 30 s is
 approximately 4.67 Wh.
 
 - [View the code on GitHub](https://github.com/AS0608-cyber/Energy-Monitor/blob/main/code-simulation.py)
-- [Download the script](/Website/scripts_folder/simple_energy_monitor.py)
+- [Download the code](/Website/scripts_folder/simple_energy_monitor.py)
