@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: single
 title: "Scripts"
 permalink: /scripts/
 author_profile: false
