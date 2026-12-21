@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 # Supply and circuit values
 SUPPLY_V = 230.0       # Effective mains voltage. Voltage is the electrical potential between two points. 
                        # Take instantaneous voltage, square it, calculate mean over a period and then square root. 
-                       # sqrt(mean((voltage*t)^2)))
+                       # sqrt(mean((voltage(t))^2)))
 FREQUENCY = 50.0       # mains frequency, i.e. complete oscillations per second [Hz]
 R_GRID = 0.05          # source resistance, i.e. voltage on current [ohm]
 R_LINE = 0.25          # cable resistance [ohm]
@@ -42,7 +42,7 @@ def calculate_outlet_voltage_and_power(heater_on, motor_on):
     global _max_kcl, _max_kvl
     omega = 2 * math.pi * FREQUENCY
 
-    # Alternaiting Current impedance of each appliance branch
+    # Alternating Current impedance of each appliance branch
     z_heater = complex(R_HEATER, 0)
     z_motor = complex(R_MOTOR, omega * L_MOTOR)
 
