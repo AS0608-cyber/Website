@@ -106,7 +106,7 @@ for step in range(number_of_steps):
 outlet_voltages.append(outlet_voltages[-1])
 
 print(f"Total energy used: {energy_wh[-1]:.3f} Wh")
-print(f"Worst KCL residual: {_max_kcl:.2e} V")
+print(f"Worst KCL residual: {_max_kcl:.2e} A")
 print(f"Worst KVL residual: {_max_kvl:.2e} V")
 # Plot only the two requested quantities
 fig, axes = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
